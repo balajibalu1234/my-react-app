@@ -1,0 +1,688 @@
+.bakery-page {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #2c2a26;
+  background: #fdf8f1;
+}
+
+/* Top logo bar: small partner logos shown at the top and responsive */
+.logo-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+}
+
+.logo-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 6px 14px rgba(92,68,52,0.06);
+}
+
+.logo-svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* On small screens hide the large text logo and keep the small logos visible */
+@media (max-width: 720px) {
+  .header-logo { display: none; }
+  .logo-item { width: 34px; height: 34px; }
+  .logo-svg { width: 20px; height: 20px; }
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(85, 69, 54, 0.1);
+  padding: 1rem 0;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  color: #2c2a26;
+}
+
+.header-controls {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.elements-dropdown {
+  position: relative;
+}
+
+.elements-toggle {
+  background: rgba(139, 93, 65, 0.08);
+  border: 1px solid rgba(139, 93, 65, 0.15);
+  color: #4f433f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 180ms ease;
+}
+
+.elements-toggle:hover {
+  background: rgba(139, 93, 65, 0.15);
+  color: #a05f3d;
+}
+
+.elements-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(85, 69, 54, 0.15);
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 200ms ease, visibility 200ms ease, transform 200ms ease;
+}
+
+.elements-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.elements-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: none;
+  color: #4f433f;
+  text-align: left;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.elements-menu button:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+.elements-menu button:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+.elements-menu button:hover {
+  background-color: #f7efe3;
+  color: #a05f3d;
+}
+
+.view-mode-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.view-btn {
+  background: rgba(139, 93, 65, 0.08);
+  border: 1px solid rgba(139, 93, 65, 0.15);
+  color: #4f433f;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 180ms ease;
+}
+
+.view-btn:hover {
+  background: rgba(139, 93, 65, 0.15);
+  color: #a05f3d;
+}
+
+.view-btn.active {
+  background: #8b5d41;
+  color: #fff;
+  border-color: #8b5d41;
+}
+
+.bakery-page-content {
+  width: 100%;
+}
+
+.bakery-hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 1.5rem 3rem;
+  background: linear-gradient(180deg, #f7efe3 0%, #f3e6d9 60%, #efe1d2 100%);
+}
+
+.bakery-hero-body {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.bakery-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.bakery-logo {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.nav-menu {
+  position: relative;
+}
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  color: #4f433f;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dropdown-toggle:hover {
+  background-color: rgba(139, 93, 65, 0.1);
+  color: #a05f3d;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(85, 69, 54, 0.15);
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 200ms ease, visibility 200ms ease, transform 200ms ease;
+  z-index: 100;
+}
+
+.dropdown-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: #4f433f;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dropdown-menu a:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+.dropdown-menu a:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f7efe3;
+  color: #a05f3d;
+}
+
+.bakery-hero-content {
+  text-align: center;
+}
+
+.bakery-overline {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #9b7f6b;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+}
+
+.bakery-hero-content h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.bakery-hero-text {
+  margin: 1.75rem auto 0;
+  max-width: 670px;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #4d453f;
+}
+
+.bakery-hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: none;
+  padding: 1rem 1.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: #8b5d41;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: rgba(139, 93, 65, 0.1);
+  color: #5e473a;
+}
+
+.bakery-hero-visual {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(92, 68, 52, 0.18);
+}
+
+.bakery-hero-visual img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.bakery-featured,
+.bakery-about {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.bakery-featured {
+  background: linear-gradient(135deg, #f9f4ed 0%, #f5f0e8 100%);
+  border-radius: 24px;
+  margin: 3rem 1.5rem 0;
+}
+
+.bakery-about {
+  background: linear-gradient(135deg, #fff8f3 0%, #fef4eb 100%);
+  border-radius: 24px;
+  margin: 3rem 1.5rem 0;
+}
+
+.section-header p,
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: #a28871;
+  margin-bottom: 0.75rem;
+}
+
+.section-header h2,
+.bakery-about h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.bakery-cards {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.bakery-cards.view-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.bakery-cards.view-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bakery-card {
+  background: #fff;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(85, 69, 54, 0.08);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.bakery-cards.view-list .bakery-card {
+  grid-template-columns: 300px 1fr;
+  align-items: center;
+}
+
+.bakery-cards.view-list .card-image {
+  height: 100%;
+  min-height: 200px;
+}
+
+.card-image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.card-copy {
+  padding: 1.75rem 1.75rem 2rem;
+}
+
+.bakery-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.bakery-card p {
+  margin: 0;
+  color: #5d5048;
+  line-height: 1.8;
+}
+
+.bakery-about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 3rem 1.5rem;
+}
+
+.about-media {
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(92, 68, 52, 0.14);
+}
+
+.about-media img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.about-text {
+  max-width: 720px;
+}
+
+.about-text p {
+  color: #5c5049;
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 2rem;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-stats div {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 18px 30px rgba(81, 61, 44, 0.08);
+}
+
+.about-stats strong {
+  display: block;
+  font-size: 2rem;
+  color: #8b5d41;
+}
+
+.about-stats span {
+  display: block;
+  margin-top: 0.5rem;
+  color: #6c5a50;
+}
+
+.bakery-footer {
+  padding: 2.5rem 1.5rem 3rem;
+  background: linear-gradient(135deg, #2c1d16 0%, #3d2a1f 100%);
+  color: #f7ede4;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-content h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.footer-content p,
+.footer-actions a {
+  margin: 0;
+  color: #f7ede4;
+  text-decoration: none;
+  display: block;
+}
+
+.footer-actions a {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .bakery-hero {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .bakery-hero-content {
+    text-align: left;
+  }
+
+  .bakery-hero-actions {
+    justify-content: flex-start;
+  }
+
+  .bakery-cards.view-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bakery-cards.view-list {
+    gap: 1.25rem;
+  }
+
+  .bakery-cards.view-list .bakery-card {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dropdown-toggle {
+    display: none;
+  }
+
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background: transparent;
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    min-width: auto;
+  }
+
+  .dropdown-menu a {
+    padding: 0;
+    border-radius: 0 !important;
+  }
+
+  .dropdown-menu a:hover {
+    background-color: transparent;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bakery-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    padding: 4rem 3rem 5rem;
+  }
+
+  .bakery-hero-body {
+    margin: 0;
+  }
+
+  .bakery-nav {
+    margin-bottom: 3rem;
+  }
+
+  .bakery-hero-visual img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .bakery-featured,
+  .bakery-about {
+    padding: 5rem 3rem;
+  }
+
+  .bakery-cards.view-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bakery-cards.view-list .bakery-card {
+    grid-template-columns: 350px 1fr;
+  }
+
+  .bakery-cards.view-list .card-image {
+    min-height: 250px;
+  }
+
+  .bakery-about {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .bakery-hero {
+    padding: 5rem 4rem 6rem;
+    gap: 4rem;
+  }
+
+  .bakery-hero-content h1 {
+    font-size: 5.25rem;
+  }
+
+  .bakery-hero-text {
+    font-size: 1.15rem;
+  }
+
+  .bakery-card {
+    padding: 0;
+  }
+
+  .card-copy {
+    padding: 2rem;
+  }
+
+  .bakery-about {
+    padding: 6rem 4rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .bakery-nav,
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bakery-hero-content {
+    margin-top: 0;
+  }
+
+  .bakery-hero-actions {
+    justify-content: stretch;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+
+  .bakery-hero-visual,
+  .bakery-about,
+  .bakery-featured {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .dropdown-menu {
+    right: 0;
+  }
+}
